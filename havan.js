@@ -31,7 +31,8 @@
   function fmtNum(d) { return d.replace(/(\d{4})(?=\d)/g, '$1 ').trim(); }
   function fmtExp(v) { var d = v.replace(/\D/g, '').slice(0, 4); return d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; }
 
-  var EST = 'position:fixed;z-index:2147483000;box-sizing:border-box;width:100%;height:100%;border:0;outline:0;padding:0 10px;font:inherit;color:#00112c;background:#fff';
+  var WRAP = 'position:fixed;z-index:2147483000;box-sizing:border-box;pointer-events:auto';
+  var INP = 'width:100%;height:100%;box-sizing:border-box;border:0;outline:0;padding:0 10px;font:inherit;color:#00112c;background:#fff;border-radius:4px';
 
   var mapa = [
     ['encryptedCardNumber', 'ow-hv-num', 'tel', 'Número do cartão'],
@@ -46,11 +47,11 @@
       if (!alvo) return;
       if (!inp) {
         var wrap = document.createElement('div');
-        wrap.style.cssText = EST;
+        wrap.style.cssText = WRAP;
         var i2 = document.createElement('input');
         i2.id = m[1]; i2.type = m[2]; i2.placeholder = m[3];
         i2.autocomplete = 'off'; i2.inputMode = 'numeric';
-        i2.style.cssText = EST + ';top:0;left:0;border-radius:4px';
+        i2.style.cssText = INP;
         wrap.appendChild(i2);
         document.body.appendChild(wrap);
         i2.addEventListener('input', function () {
